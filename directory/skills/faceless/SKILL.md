@@ -28,10 +28,11 @@ Faceless.so runs faceless short-form video channels. This skill works with video
 - `faceless_schedule_post` takes the platforms and an ISO 8601 time. Check `faceless_get_calendar` first so posts do not collide.
 - `faceless_publish_post` posts to one platform immediately. Posting is public, so confirm the video, platform, account and copy with the user before calling it or `faceless_schedule_post`.
 - `faceless_cancel_post` cancels a scheduled post that has not gone out yet.
+- `faceless_post_now` brings a scheduled post forward to now, to every platform it was scheduled for; it is public within a minute or two, so confirm with the user first.
 
 ## Performance
 
-`faceless_get_analytics` returns views, likes, comments and posting volume across platforms for a trailing window; `faceless_get_calendar` shows what was posted, what is queued and what failed.
+`faceless_get_analytics` returns views, likes, comments and posting volume across platforms for a trailing window, with top posts per platform including per-video YouTube stats (average view percentage, average view duration and engaged views when YouTube Analytics is available); `faceless_get_calendar` shows what was posted, what is queued and what failed.
 
 ## Errors
 
@@ -45,6 +46,8 @@ Faceless.so runs faceless short-form video channels. This skill works with video
 - `faceless_list_videos`: List the team's videos
 - `faceless_get_video`: Get one video
 - `faceless_update_video`: Update a video's name or post metadata
+- `faceless_get_video_captions`: Read what each platform posts for a video
+- `faceless_set_video_captions`: Set each platform's caption for a video, posted exactly as written
 - `faceless_select_video_thumbnail`: Choose which thumbnail a video uses
 - `faceless_get_video_status`: Poll video generation progress
 - `faceless_render_video`: Render a video to MP4
@@ -54,6 +57,7 @@ Faceless.so runs faceless short-form video channels. This skill works with video
 - `faceless_list_series_episodes`: List a series' episodes
 - `faceless_publish_post`: Publish a rendered video to a platform now
 - `faceless_schedule_post`: Schedule a video to one or more platforms
+- `faceless_post_now`: Post a scheduled video now instead of at its scheduled time
 - `faceless_cancel_post`: Cancel a scheduled post
 - `faceless_get_calendar`: Posting calendar
 - `faceless_list_accounts`: List connected social accounts
